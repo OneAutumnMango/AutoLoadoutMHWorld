@@ -53,7 +53,48 @@ Loadout2=Ctrl+F5
 Loadout1=LB+Y
 ```
 
-Binds are off until you set them. Loadout numbers follow the order the game shows.
+Binds are off until you set them. Loadout numbers follow the order the game shows. Comments must be on their
+own line, starting with `;`. Seamless Co-op uses F1-F4, F7, F8, F10 and F11, so avoid those keys.
+
+## Uninstall
+
+Remove `AutoLoadoutMHWorld.dll` from `nativePC/plugins` (or uninstall it in Vortex). The plugin only changes
+your pouch and item box while it runs, never your game files. `AutoLoadoutMHWorld.ini` and
+`AutoLoadoutMHWorld.log` are the only other files it makes in that folder, and are safe to delete.
+
+## Compatibility
+
+- **MHW Seamless Co-op:** works alongside it. Seamless Co-op refuses to start next to SharpPluginLoader,
+  which is why this plugin does not use it.
+- Other Stracker's Loader plugins: no conflicts known. It only hooks the game's per-frame update.
+- Multiplayer: it does exactly what applying a loadout at the item box does, to your own pouch, and only while
+  you are in a village or hub. It does nothing during a quest.
+- Game version: Steam, Iceborne build 15.23 (the final one). Other builds or the Microsoft Store version are
+  not supported.
+
+## Troubleshooting
+
+Read `nativePC/plugins/AutoLoadoutMHWorld.log`, which is rewritten each launch.
+
+| Log says | Meaning |
+|---|---|
+| nothing, or no log file | Stracker's Loader is not loading plugins, or the DLL is not in `nativePC/plugins` |
+| `this is not the Steam build 15.23 executable` | unsupported game version; the plugin does nothing |
+| `hooked the main update; ready` | loaded correctly |
+| `item loadout N is empty` | that loadout number does not exist; check `Loadout=` and your binds |
+| `the item box is full` | nothing was changed; make room in the box |
+| `applied ... (short of stock)` | worked, but some items were not in the box |
+| `cannot read ... bind` | a key or button name in the INI was not understood |
+
+Nothing happens on returning from a quest? Check `Auto=1`, and that the log shows `back in town`.
+
+## Known limits
+
+- Tested after expeditions, on the keyboard bind, and with Seamless Co-op running. Returning from a normal
+  quest uses the same detection but was not separately tested.
+- Ammo and coating loadouts follow the same rules as items but were only checked on a loadout whose ammo was
+  already in the pouch. The item box stack limit is assumed to be 999.
+- Materials and special tools are not touched.
 
 ## Build and test
 

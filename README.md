@@ -53,8 +53,7 @@ Loadout2=Ctrl+F5
 Loadout1=LB+Y
 ```
 
-Binds are off until you set them (comments must be on their own line, starting with `;`). Loadout numbers follow the order the game shows. Seamless Co-op uses
-F1-F4, F7, F8, F10 and F11, so avoid those keys.
+Binds are off until you set them. Loadout numbers follow the order the game shows.
 
 ## Build and test
 

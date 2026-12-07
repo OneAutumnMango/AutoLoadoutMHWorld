@@ -17,6 +17,13 @@ Remove-Item $stage -Recurse -Force -ErrorAction SilentlyContinue
 $plugins = Join-Path $stage 'nativePC\plugins'
 New-Item -ItemType Directory -Force $plugins | Out-Null
 Copy-Item (Join-Path $out 'AutoLoadoutMHWorld.dll') $plugins
+$notices = Join-Path $plugins 'AutoLoadoutMHWorld'
+New-Item -ItemType Directory -Force $notices | Out-Null
+# MinHook (BSD-2-Clause) requires its notice to ship with binaries.
+$text = "AutoLoadoutMHWorld is MIT licensed (see the LICENSE in its repository).`r`n" +
+    "It contains MinHook and the Hacker Disassembler Engine, used under these terms:`r`n`r`n" +
+    (Get-Content (Join-Path $root 'third_party\minhook\LICENSE.txt') -Raw)
+Set-Content (Join-Path $notices 'THIRD-PARTY-NOTICES.txt') $text -Encoding utf8
 $zip = Join-Path $out "AutoLoadoutMHWorld-$Version.zip"
 Remove-Item $zip -Force -ErrorAction SilentlyContinue
 Compress-Archive -Path (Join-Path $stage 'nativePC') -DestinationPath $zip

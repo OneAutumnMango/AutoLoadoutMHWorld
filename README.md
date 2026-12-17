@@ -93,7 +93,7 @@ Nothing happens on returning from a quest? Check `Auto=1`, and that the log show
 - Tested after expeditions, on the keyboard bind, and with Seamless Co-op running. Returning from a normal
   quest uses the same detection but was not separately tested.
 - Ammo and coating loadouts follow the same rules as items but were only checked on a loadout whose ammo was
-  already in the pouch. The item box stack limit is assumed to be 999.
+  already in the pouch. The item box stack limit is assumed to be 9999.
 - Materials and special tools are not touched.
 
 ## Build and test

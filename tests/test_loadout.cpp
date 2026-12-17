@@ -109,13 +109,26 @@ static void test_full_box_is_all_or_nothing() {
 
 static void test_stack_cap() {
     Buf b; b.use(0, "x");
-    b.box(0, 1, 995); b.pouch(0, 1, 10);
+    b.box(0, 1, 9995); b.pouch(0, 1, 10);
     b.loadout_item(0, 5, 2, 1);                            // loadout wants nothing of item 1
     ApplyResult r = apply_loadout(b.d.data(), 1);
     CHECK(r.ok);
     int id, c;
-    b.get(kBox, 0, id, c); CHECK(id == 1 && c == 999);
+    b.get(kBox, 0, id, c); CHECK(id == 1 && c == 9999);
     b.get(kBox, 1, id, c); CHECK(id == 1 && c == 6);       // overflow goes to a second stack
+}
+
+// Regression: stacks of 999+ used to be treated as full, splitting off a second stack on every restock.
+static void test_stack_above_999_stays_one_stack() {
+    Buf b; b.use(0, "x");
+    b.box(0, 1, 1005); b.pouch(0, 1, 3);
+    b.loadout_item(0, 0, 1, 3);                            // loadout takes the 3 back out
+    ApplyResult r = apply_loadout(b.d.data(), 1);
+    CHECK(r.ok);
+    int id, c;
+    b.get(kBox, 0, id, c); CHECK(id == 1 && c == 1005);                           // 1005 + 3 returned - 3 taken
+    b.get(kBox, 1, id, c); CHECK(id == 0 && c == 0);       // no extra stack
+    b.get(kPouch, 0, id, c); CHECK(id == 1 && c == 3);
 }
 
 static void test_display_order_map() {
@@ -158,7 +171,7 @@ static int oracle(const char* before, const char* after, int number) {
 int main(int argc, char** argv) {
     if (argc >= 3) return oracle(argv[1], argv[2], argc >= 4 ? std::atoi(argv[3]) : 1);
     test_basic_swap(); test_shortage_and_emptied_slot(); test_ammo_uses_ammo_region();
-    test_empty_loadout_changes_nothing(); test_full_box_is_all_or_nothing(); test_stack_cap();
+    test_empty_loadout_changes_nothing(); test_full_box_is_all_or_nothing(); test_stack_cap(); test_stack_above_999_stays_one_stack();
     test_display_order_map();
     std::printf(failures ? "%d FAILED\n" : "all tests passed\n", failures);
     return failures ? 1 : 0;

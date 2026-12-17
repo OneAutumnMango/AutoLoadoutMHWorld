@@ -18,7 +18,7 @@ constexpr int kSetAmmoSlots = 16;
 constexpr int kBoxSlots = 2150;
 constexpr int kBoxItemFirst = 0, kBoxItemEnd = 200;
 constexpr int kBoxAmmoFirst = 200, kBoxAmmoEnd = 400;
-constexpr int32_t kBoxMaxStack = 999;
+constexpr int32_t kBoxMaxStack = 9999;
 
 struct ApplyResult {
     bool ok = false;       // false: nothing was changed (see error)

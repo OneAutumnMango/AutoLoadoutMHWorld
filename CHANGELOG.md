@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Fixed extra stacks appearing in the item box when a stack was near or above 999. The box stack limit is
+  now 9999 instead of 999.
+
 ## 1.0.0
 
 First release.

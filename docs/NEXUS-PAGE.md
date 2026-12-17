@@ -66,6 +66,9 @@ https://github.com/OneAutumnMango/AutoLoadoutMHWorld
 
 ## Changelog
 
+1.0.1 - fixed extra stacks appearing in the item box when a stack was near or above 999 (the box stack limit
+is now 9999, not 999).
+
 1.0.0 - first release.
 
 ## Suggested images

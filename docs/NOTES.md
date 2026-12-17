@@ -53,7 +53,7 @@ item box (`tests/test_loadout.cpp` replays this):
 
 The game's own function was not located (the UI code in 0x141D39xxx only draws the list), so the plugin
 reproduces the effect on the buffer instead. Unverified: ammo behaviour with differing counts, and the box
-stack cap (999 is assumed).
+stack cap (9999 is assumed; the first release assumed 999, which split stacks of 999+ on every restock).
 
 ## Safety
 Reads/writes are inside `__try`, only happen in town stages, and `apply_loadout` is all-or-nothing on a copy.
